@@ -3,17 +3,6 @@
 
 #define MAX 20
 
-// Function to print board
-void printBoard(char board[MAX][MAX], int n) {
-    printf("\nSolution:\n");
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            printf("%c ", board[i][j]);
-        }
-        printf("\n");
-    }
-}
-
 // Check if safe
 bool isSafe(char board[MAX][MAX], int r, int c, int n) {
 
@@ -42,10 +31,15 @@ bool isSafe(char board[MAX][MAX], int r, int c, int n) {
 void nqueen(char board[MAX][MAX], int n, int r) {
 
     if (r == n) {
-        printBoard(board, n);
+         for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                printf("%c ", board[i][j]);
+            }
+            printf("\n");
+        }
+        printf("\n");
         return;
     }
-
     for (int j = 0; j < n; j++) {
         if (isSafe(board, r, j, n)) {
             board[r][j] = 'Q';
